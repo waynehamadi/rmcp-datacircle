@@ -9,12 +9,12 @@ This Rust crate gives servers of [rmcp](https://github.com/modelcontextprotocol/
 | `datacircle_list_apis` | Every GTM API on Datacircle, with the API's slug, number of plans, number of providers and best plan | `GET /apis` |
 | `datacircle_best_plans` | One API's plans, sorted by score out of 100, best first. Each plan comes with a rank and a price per 1,000 calls | `GET /apis/{slug}/best` |
 | `datacircle_search_plans` | Plans that match a provider or plan name, on all APIs or on one API. Sort by score, provider or price | `GET /plans` |
-| `datacircle_provider` | The APIs a provider sells, and the provider's rank on each API | `GET /providers/{slug}` |
+| `datacircle_provider` | The APIs a provider sells, the provider's rank on each API and its best plan there | `GET /providers/{slug}?plans=best` |
 
 ## Install
 
 ```sh
-cargo add rmcp-datacircle --git https://github.com/waynehamadi/rmcp-datacircle --tag v0.1.0
+cargo add rmcp-datacircle --git https://github.com/waynehamadi/rmcp-datacircle --tag v0.1.1
 ```
 
 It works with rmcp 3.0 and later, and Rust 1.88 or later.
@@ -81,7 +81,7 @@ fn list_tools(datacircle: &Datacircle, mine: Vec<Tool>) -> Vec<Tool> {
 ## The stdio server
 
 ```sh
-cargo install --git https://github.com/waynehamadi/rmcp-datacircle --tag v0.1.0
+cargo install --git https://github.com/waynehamadi/rmcp-datacircle --tag v0.1.1
 ```
 
 This installs `datacircle-mcp`. Add it to any MCP client as a stdio server, with `datacircle-mcp` as its command. For example, in a client's JSON config:
